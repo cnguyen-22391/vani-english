@@ -91,14 +91,14 @@ window.StartersViews.history = function (container) {
           </select>
         </div>
         <div class="form-group">
-          <label for="set-voice-name">Sentence Voice (Ranked Clear → Basic)</label>
+          <label for="set-voice-name">Sentence Voice (Female Natural Voices First)</label>
           <select id="set-voice-name" class="form-control">
-            <option value="auto" ${(state.settings.voiceName || 'auto') === 'auto' ? 'selected' : ''}>✨ Auto (Best Natural Voice)</option>
+            <option value="auto" ${(state.settings.voiceName || 'auto') === 'auto' ? 'selected' : ''}>✨ Auto (Best Female Natural Voice)</option>
             ${window.StartersAudio.getEnglishVoices(state.settings.voiceLang)
-              .map(
-                (v) =>
-                  `<option value="${v.name.replace(/"/g, '&quot;')}" ${state.settings.voiceName === v.name ? 'selected' : ''}>${v.name} (${v.lang})</option>`
-              )
+              .map((v) => {
+                const tag = window.StartersAudio.isFemaleVoiceName(v.name) ? '👩 ' : '';
+                return `<option value="${v.name.replace(/"/g, '&quot;')}" ${state.settings.voiceName === v.name ? 'selected' : ''}>${tag}${v.name} (${v.lang})</option>`;
+              })
               .join('')}
           </select>
         </div>

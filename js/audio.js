@@ -39,7 +39,30 @@ window.StartersAudio = (function () {
     }
   }
 
-  // Score English voices so the clearest, most natural voice always wins
+  // Score English voices: strongly prefer warm, clear FEMALE neural/natural voices for kids
+  function isFemaleVoiceName(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes('female')) return true;
+    const femaleNames = [
+      'libby', 'sonia', 'maisie', 'jenny', 'aria', 'ava', 'emma', 'michelle', 'ana',
+      'samantha', 'serena', 'kate', 'karen', 'moira', 'tessa', 'fiona', 'victoria',
+      'martha', 'stephanie', 'allison', 'zoe', 'nicky', 'susan', 'hazel', 'zira',
+      'clara', 'emily', 'natasha', 'neerja', 'sara', 'jessica', 'linda', 'catherine'
+    ];
+    return femaleNames.some((f) => n.includes(f));
+  }
+
+  function isMaleVoiceName(name) {
+    const n = (name || '').toLowerCase();
+    if (n.includes(' male') || n.includes('(male')) return true;
+    const maleNames = [
+      'david', 'george', 'mark', 'ryan', 'thomas', 'guy', 'christopher', 'eric',
+      'andrew', 'brian', 'daniel', 'arthur', 'oliver', 'alex', 'fred', 'aaron',
+      'gordon', 'rishi', 'james', 'liam', 'connor', 'william', 'roger', 'steffan'
+    ];
+    return maleNames.some((m) => n.includes(m));
+  }
+
   function scoreVoice(voice, targetLang) {
     const name = (voice.name || '').toLowerCase();
     const lang = (voice.lang || '').toLowerCase();
@@ -47,27 +70,29 @@ window.StartersAudio = (function () {
     let score = 0;
 
     // Language match
-    if (lang === target) score += 50;
+    if (lang === target) score += 55;
     else if (lang.startsWith(target.slice(0, 2))) score += 20;
     else return -1000;
 
+    // Strong preference for Female voices
+    if (isFemaleVoiceName(name)) score += 110;
+    if (isMaleVoiceName(name)) score -= 120;
+
     // Top-tier Neural / Online / Enhanced voices
-    if (name.includes('natural')) score += 120;
-    if (name.includes('online')) score += 60;
-    if (name.includes('neural')) score += 100;
-    if (name.includes('google')) score += 95;
-    if (name.includes('premium') || name.includes('enhanced')) score += 90;
+    if (name.includes('natural')) score += 130;
+    if (name.includes('online')) score += 65;
+    if (name.includes('neural')) score += 105;
+    if (name.includes('google')) score += 100;
+    if (name.includes('premium') || name.includes('enhanced')) score += 95;
     if (name.includes('siri')) score += 85;
 
-    // Clear kid-friendly named voices on Edge / Chrome / Apple
-    const greatNames = ['libby', 'sonia', 'maisie', 'jenny', 'aria', 'ava', 'samantha', 'daniel', 'serena', 'karen', 'moira', 'tessa'];
-    if (greatNames.some((n) => name.includes(n))) score += 45;
+    // Extra boost for warmest kid-friendly female voices
+    const topKidFemale = ['libby', 'sonia', 'maisie', 'jenny', 'aria', 'ava', 'samantha', 'serena', 'google uk english female', 'google us english'];
+    if (topKidFemale.some((n) => name.includes(n))) score += 45;
 
     // Penalize legacy robotic voices
-    if (name.includes('espeak') || name.includes('compact')) score -= 60;
-    if (name.includes('microsoft david') || name.includes('microsoft zira') || name.includes('microsoft george') || name.includes('microsoft hazel')) {
-      score -= 15;
-    }
+    if (name.includes('espeak') || name.includes('compact')) score -= 65;
+    if (name.includes('microsoft zira') || name.includes('microsoft hazel')) score -= 15;
 
     return score;
   }
@@ -284,6 +309,7 @@ window.StartersAudio = (function () {
     stopAllAudio,
     playSound,
     getEnglishVoices,
-    pickBestVoice
+    pickBestVoice,
+    isFemaleVoiceName
   };
 })();
