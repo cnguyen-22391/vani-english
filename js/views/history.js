@@ -81,7 +81,7 @@ window.StartersViews.history = function (container) {
       <div class="card">
         <div class="card-header">
           <h3 class="card-title">🔊 Voice &amp; Sound Settings</h3>
-          <span class="badge badge-blue">Cambridge Audio</span>
+          <span class="badge badge-blue">HD Audio</span>
         </div>
         <div class="form-group">
           <label for="set-voice-lang">English Accent</label>
@@ -91,10 +91,31 @@ window.StartersViews.history = function (container) {
           </select>
         </div>
         <div class="form-group">
+          <label for="set-voice-name">Sentence Voice (Ranked Clear → Basic)</label>
+          <select id="set-voice-name" class="form-control">
+            <option value="auto" ${(state.settings.voiceName || 'auto') === 'auto' ? 'selected' : ''}>✨ Auto (Best Natural Voice)</option>
+            ${window.StartersAudio.getEnglishVoices(state.settings.voiceLang)
+              .map(
+                (v) =>
+                  `<option value="${v.name.replace(/"/g, '&quot;')}" ${state.settings.voiceName === v.name ? 'selected' : ''}>${v.name} (${v.lang})</option>`
+              )
+              .join('')}
+          </select>
+        </div>
+        <div class="form-group">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+            <input type="checkbox" id="set-human-audio" ${state.settings.useHumanWordAudio !== false ? 'checked' : ''} style="width:18px;height:18px;accent-color:var(--primary);" />
+            <span>🎙️ Use Real Human Dictionary Audio for Vocabulary Words (when online)</span>
+          </label>
+        </div>
+        <div class="form-group">
           <label for="set-speech-rate">Speaking Speed: <span id="rate-val">${state.settings.speechRate}x</span></label>
           <input type="range" id="set-speech-rate" min="0.65" max="1.15" step="0.05" value="${state.settings.speechRate}" style="width:100%;" />
         </div>
-        <button class="btn btn-outline btn-sm" id="btn-test-voice">🔊 Test Voice</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btn-test-word">🎙️ Test Word ("elephant")</button>
+          <button class="btn btn-outline btn-sm" id="btn-test-voice">🔊 Test Sentence</button>
+        </div>
       </div>
     </section>
 
@@ -245,9 +266,26 @@ window.StartersViews.history = function (container) {
   });
 
   container.querySelector('#set-voice-lang').addEventListener('change', (e) => {
-    S.updateSettings({ voiceLang: e.target.value });
+    S.updateSettings({ voiceLang: e.target.value, voiceName: 'auto' });
     window.StartersApp.showToast('Voice accent updated!');
+    window.StartersViews.history(container);
   });
+
+  const voiceSelect = container.querySelector('#set-voice-name');
+  if (voiceSelect) {
+    voiceSelect.addEventListener('change', (e) => {
+      S.updateSettings({ voiceName: e.target.value });
+      window.StartersApp.showToast('Voice updated! Tap Test Sentence to hear it 🔊');
+    });
+  }
+
+  const humanCheck = container.querySelector('#set-human-audio');
+  if (humanCheck) {
+    humanCheck.addEventListener('change', (e) => {
+      S.updateSettings({ useHumanWordAudio: e.target.checked });
+      window.StartersApp.showToast(e.target.checked ? 'Real human word audio ON 🎙️' : 'Using browser TTS only');
+    });
+  }
 
   const rateInput = container.querySelector('#set-speech-rate');
   rateInput.addEventListener('input', (e) => {
@@ -255,6 +293,13 @@ window.StartersViews.history = function (container) {
     container.querySelector('#rate-val').textContent = val + 'x';
     S.updateSettings({ speechRate: val });
   });
+
+  const testWordBtn = container.querySelector('#btn-test-word');
+  if (testWordBtn) {
+    testWordBtn.addEventListener('click', () => {
+      window.StartersAudio.speak('elephant');
+    });
+  }
 
   container.querySelector('#btn-test-voice').addEventListener('click', () => {
     window.StartersAudio.speak('Hello! Welcome to StarSteps! Let us learn ten new English words today!');

@@ -71,7 +71,9 @@ window.StartersStorage = (function () {
       settings: {
         soundEnabled: true,
         speechRate: 0.9,
-        voiceLang: 'en-GB'
+        voiceLang: 'en-GB',
+        voiceName: 'auto',
+        useHumanWordAudio: true
       },
       levels: {
         starters: createEmptyLevelState(today),
