@@ -154,6 +154,7 @@ window.StartersStorage = (function () {
   let state = load();
   let linkedFileHandle = null;
   let fileWriteTimer = null;
+  let lastStarEvent = null;
 
   function load() {
     try {
@@ -314,11 +315,45 @@ window.StartersStorage = (function () {
   }
 
   function addStars(amount) {
-    if (!amount || amount <= 0) return;
+    if (!amount || amount <= 0) return { added: 0, prevTotal: getLevelState().totalStars, newTotal: getLevelState().totalStars, leveledUp: false };
     const lv = getLevelState();
+    const prevTotal = lv.totalStars;
+    const prevRank = getLevelInfo(prevTotal);
     lv.totalStars += amount;
+    const newTotal = lv.totalStars;
+    const newRank = getLevelInfo(newTotal);
     const act = ensureTodayActivity();
     act.stars += amount;
+    const ev = {
+      added: amount,
+      prevTotal,
+      newTotal,
+      leveledUp: prevRank.title !== newRank.title,
+      rank: newRank
+    };
+    lastStarEvent = ev;
+    return ev;
+  }
+
+  function getLastStarEvent() {
+    return lastStarEvent;
+  }
+
+  function recordLessonReward(type, title, detail, stars) {
+    const amount = Math.max(1, Number(stars) || 5);
+    const act = ensureTodayActivity();
+    act.exercises += 1;
+    const starResult = addStars(amount);
+    addHistory(type || 'vocabulary', title, detail, amount);
+    save();
+    return starResult;
+  }
+
+  function getTodayStars() {
+    const lv = getLevelState();
+    const today = getTodayKey();
+    const act = lv.dailyActivity[today];
+    return act ? act.stars || 0 : 0;
   }
 
   function recordWordLearned(wordId, topicId) {
@@ -356,7 +391,7 @@ window.StartersStorage = (function () {
       completedAt: today,
       bestScore
     };
-    const starsEarned = score >= 8 ? 20 : 10;
+    const starsEarned = score >= total ? 25 : score >= 8 ? 20 : score >= 5 ? 15 : 10;
     const act = ensureTodayActivity();
     act.exercises += 1;
     addStars(starsEarned);
@@ -491,15 +526,15 @@ window.StartersStorage = (function () {
     return days;
   }
 
-  function getLevelInfo() {
+  function getLevelInfo(starOverride) {
     const lv = getLevelState();
     const meta = getCourseMeta();
-    const s = lv.totalStars;
-    if (s >= 600) return { title: `${meta.shortName} Champion`, badge: '👑', next: 1000 };
-    if (s >= 350) return { title: 'Super Speaker', badge: '🏆', next: 600 };
-    if (s >= 180) return { title: 'Word Wizard', badge: '🧙', next: 350 };
-    if (s >= 70) return { title: 'Bright Learner', badge: '🌟', next: 180 };
-    return { title: `${meta.shortName} Explorer`, badge: meta.badge, next: 70 };
+    const s = typeof starOverride === 'number' ? starOverride : lv.totalStars;
+    if (s >= 600) return { title: `${meta.shortName} Champion`, badge: '👑', min: 600, next: 1000 };
+    if (s >= 350) return { title: 'Super Speaker', badge: '🏆', min: 350, next: 600 };
+    if (s >= 180) return { title: 'Word Wizard', badge: '🧙', min: 180, next: 350 };
+    if (s >= 70) return { title: 'Bright Learner', badge: '🌟', min: 70, next: 180 };
+    return { title: `${meta.shortName} Explorer`, badge: meta.badge, min: 0, next: 70 };
   }
 
   function getStorageSizeKB() {
@@ -552,10 +587,13 @@ window.StartersStorage = (function () {
     recordWordLearned,
     recordTopicCompleted,
     recordSkillResult,
+    recordLessonReward,
     toggleRoadmapTask,
     updateProfile,
     updateSettings,
     getTodayWordCount,
+    getTodayStars,
+    getLastStarEvent,
     getStreak,
     getDayOfJourney,
     getLast7DaysActivity,

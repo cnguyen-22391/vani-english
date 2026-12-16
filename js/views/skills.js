@@ -11,12 +11,14 @@ window.StartersViews.skills = (function () {
   let lScore = 0;
   let lAnswered = false;
   let lDone = false;
+  let lLastStars = 0;
 
   // Reading state
   let rIdx = 0;
   let rScore = 0;
   let rAnswered = false;
   let rDone = false;
+  let rLastStars = 0;
   let rScrambleTiles = [];
   let rScramblePicked = [];
 
@@ -93,10 +95,15 @@ window.StartersViews.skills = (function () {
           <div class="card" style="padding:34px 24px;">
             <div style="font-size:4.5rem;">🎧🏆</div>
             <h2 style="margin:8px 0;">${meta.shortName} Listening Complete!</h2>
-            <p style="color:var(--text-muted);font-size:1.05rem;margin-bottom:20px;">
+            <p style="color:var(--text-muted);font-size:1.05rem;margin-bottom:14px;">
               You answered <strong>${lScore} / ${items.length}</strong> ${meta.shortName} listening questions correctly!
             </p>
-            <button class="btn btn-primary" id="l-restart">🔄 Practice Listening Again</button>
+            <div class="badge badge-amber" style="font-size:1.1rem;padding:9px 18px;margin-bottom:20px;">
+              +${lLastStars} ⭐ Stars Added!
+            </div>
+            <div>
+              <button class="btn btn-primary" id="l-restart">🔄 Practice Listening Again</button>
+            </div>
           </div>
         </div>
       `;
@@ -177,6 +184,7 @@ window.StartersViews.skills = (function () {
             lAnswered = false;
             render(root);
           } else {
+            const prevTotal = window.StartersStorage.getLevelState().totalStars;
             const stars = window.StartersStorage.recordSkillResult(
               'listening',
               items.map((x) => x.id),
@@ -184,11 +192,19 @@ window.StartersViews.skills = (function () {
               items.length,
               `${meta.shortName} Listening Practice`
             );
-            window.StartersAudio.playSound('celebrate');
-            window.StartersApp.updateTopbar();
-            window.StartersApp.showToast(`Listening saved! +${stars} ⭐`);
+            lLastStars = stars;
+            const pct = items.length ? lScore / items.length : 1;
+            const rating = pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : 1;
             lDone = true;
             render(root);
+            window.StartersApp.showStarReward({
+              title: `${meta.shortName} Listening Done! 🎧`,
+              subtitle: `You got ${lScore} / ${items.length} listening answers right!`,
+              starsEarned: stars,
+              prevTotal,
+              newTotal: window.StartersStorage.getLevelState().totalStars,
+              rating
+            });
           }
         });
         fb.appendChild(nextBtn);
@@ -207,10 +223,15 @@ window.StartersViews.skills = (function () {
           <div class="card" style="padding:34px 24px;">
             <div style="font-size:4.5rem;">📖🌟</div>
             <h2 style="margin:8px 0;">Reading &amp; Writing Complete!</h2>
-            <p style="color:var(--text-muted);font-size:1.05rem;margin-bottom:20px;">
+            <p style="color:var(--text-muted);font-size:1.05rem;margin-bottom:14px;">
               Great job! You scored <strong>${rScore} / ${items.length}</strong>!
             </p>
-            <button class="btn btn-primary" id="r-restart">🔄 Practice Again</button>
+            <div class="badge badge-amber" style="font-size:1.1rem;padding:9px 18px;margin-bottom:20px;">
+              +${rLastStars} ⭐ Stars Added!
+            </div>
+            <div>
+              <button class="btn btn-primary" id="r-restart">🔄 Practice Again</button>
+            </div>
           </div>
         </div>
       `;
@@ -299,6 +320,7 @@ window.StartersViews.skills = (function () {
           rScramblePicked = [];
           render(root);
         } else {
+          const prevTotal = window.StartersStorage.getLevelState().totalStars;
           const stars = window.StartersStorage.recordSkillResult(
             'reading',
             items.map((x) => x.id),
@@ -306,11 +328,19 @@ window.StartersViews.skills = (function () {
             items.length,
             `${meta.shortName} Reading & Writing`
           );
-          window.StartersAudio.playSound('celebrate');
-          window.StartersApp.updateTopbar();
-          window.StartersApp.showToast(`Reading & Writing saved! +${stars} ⭐`);
+          rLastStars = stars;
+          const pct = items.length ? rScore / items.length : 1;
+          const rating = pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : 1;
           rDone = true;
           render(root);
+          window.StartersApp.showStarReward({
+            title: 'Reading & Writing Done! 📖',
+            subtitle: `You scored ${rScore} / ${items.length}!`,
+            starsEarned: stars,
+            prevTotal,
+            newTotal: window.StartersStorage.getLevelState().totalStars,
+            rating
+          });
         }
       });
       fb.appendChild(nextBtn);
@@ -499,11 +529,17 @@ window.StartersViews.skills = (function () {
     }
 
     panel.querySelector('#sp-complete').addEventListener('click', () => {
-      window.StartersStorage.recordSkillResult('speaking', [card.id], null, null, `Speaking Card: ${card.part}`);
-      window.StartersAudio.playSound('celebrate');
-      window.StartersApp.updateTopbar();
-      window.StartersApp.showToast('Wonderful speaking! +10 ⭐');
+      const prevTotal = window.StartersStorage.getLevelState().totalStars;
+      const stars = window.StartersStorage.recordSkillResult('speaking', [card.id], null, null, `Speaking Card: ${card.part}`);
       render(root);
+      window.StartersApp.showStarReward({
+        title: 'Wonderful Speaking! 🗣️',
+        subtitle: `You completed "${card.part}" loud and clear!`,
+        starsEarned: stars,
+        prevTotal,
+        newTotal: window.StartersStorage.getLevelState().totalStars,
+        rating: 3
+      });
     });
 
     panel.querySelector('#sp-prev').addEventListener('click', () => {

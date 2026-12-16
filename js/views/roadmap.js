@@ -131,7 +131,8 @@ window.StartersViews.roadmap = (function () {
       cb.addEventListener('change', () => {
         const nowDone = S.toggleRoadmapTask(cb.dataset.taskId, cb.dataset.taskText);
         if (nowDone) {
-          window.StartersAudio.playSound('correct');
+          window.StartersAudio.playSound('star');
+          window.StartersApp.animateStarBump(5);
           window.StartersApp.showToast('Milestone completed! +5 ⭐');
         }
         window.StartersApp.updateTopbar();

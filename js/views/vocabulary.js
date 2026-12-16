@@ -277,7 +277,8 @@ window.StartersViews.vocabulary = (function () {
     stage.querySelector('#fc-next').addEventListener('click', () => {
       const isNew = S.recordWordLearned(wordObj.id, topic.id);
       if (isNew) {
-        window.StartersAudio.playSound('correct');
+        window.StartersAudio.playSound('star');
+        window.StartersApp.animateStarBump(2);
         window.StartersApp.showToast(`New word "${wordObj.word}" saved! +2 ⭐`);
       } else {
         window.StartersAudio.playSound('click');
@@ -288,8 +289,26 @@ window.StartersViews.vocabulary = (function () {
         cardIdx += 1;
         render(root);
       } else {
-        initStep2(topic);
-        render(root);
+        const res = S.recordLessonReward(
+          'vocabulary',
+          `Flashcards Done: ${topic.title}`,
+          `Learned all ${topic.words.length} words in ${topic.title}!`,
+          5
+        );
+        window.StartersApp.showStarReward({
+          title: 'Flashcards Complete!',
+          subtitle: `You learned all ${topic.words.length} words in ${topic.title}!`,
+          starsEarned: res.added,
+          prevTotal: res.prevTotal,
+          newTotal: res.newTotal,
+          leveledUp: res.leveledUp,
+          rank: res.rank,
+          rating: 3,
+          onCollect: () => {
+            initStep2(topic);
+            render(root);
+          }
+        });
       }
     });
   }
@@ -354,8 +373,26 @@ window.StartersViews.vocabulary = (function () {
               matchAnswered = false;
               render(root);
             } else {
-              initStep3(topic);
-              render(root);
+              const res = window.StartersStorage.recordLessonReward(
+                'vocabulary',
+                `Listen & Match: ${topic.title}`,
+                `Matched all ${matchQueue.length} words by ear!`,
+                5
+              );
+              window.StartersApp.showStarReward({
+                title: 'Great Listening!',
+                subtitle: `You matched all ${matchQueue.length} words in ${topic.title}!`,
+                starsEarned: res.added,
+                prevTotal: res.prevTotal,
+                newTotal: res.newTotal,
+                leveledUp: res.leveledUp,
+                rank: res.rank,
+                rating: 3,
+                onCollect: () => {
+                  initStep3(topic);
+                  render(root);
+                }
+              });
             }
           });
         } else {
@@ -472,8 +509,26 @@ window.StartersViews.vocabulary = (function () {
           setupSpellWord();
           render(root);
         } else {
-          initStep4(topic);
-          render(root);
+          const res = window.StartersStorage.recordLessonReward(
+            'vocabulary',
+            `Spell It!: ${topic.title}`,
+            `Spelled all ${spellQueue.length} words correctly!`,
+            5
+          );
+          window.StartersApp.showStarReward({
+            title: 'Super Speller!',
+            subtitle: `You spelled all ${spellQueue.length} words in ${topic.title}!`,
+            starsEarned: res.added,
+            prevTotal: res.prevTotal,
+            newTotal: res.newTotal,
+            leveledUp: res.leveledUp,
+            rank: res.rank,
+            rating: 3,
+            onCollect: () => {
+              initStep4(topic);
+              render(root);
+            }
+          });
         }
       });
     }
@@ -542,16 +597,25 @@ window.StartersViews.vocabulary = (function () {
           } else {
             // Ensure all 10 words are marked learned & save topic completion
             topic.words.forEach((w) => window.StartersStorage.recordWordLearned(w.id, topic.id));
+            const prevTotal = window.StartersStorage.getLevelState().totalStars;
             lastEarnedStars = window.StartersStorage.recordTopicCompleted(
               topic.id,
               topic.title,
               quizScore,
               quizQueue.length
             );
-            window.StartersApp.updateTopbar();
-            window.StartersAudio.playSound('celebrate');
+            const pct = quizQueue.length ? quizScore / quizQueue.length : 1;
+            const rating = pct >= 0.8 ? 3 : pct >= 0.5 ? 2 : 1;
             step = 5;
             render(root);
+            window.StartersApp.showStarReward({
+              title: 'Topic Completed! 🏆',
+              subtitle: `You scored ${quizScore} / ${quizQueue.length} in ${topic.title}!`,
+              starsEarned: lastEarnedStars,
+              prevTotal,
+              newTotal: window.StartersStorage.getLevelState().totalStars,
+              rating
+            });
           }
         });
         fb.appendChild(nextBtn);

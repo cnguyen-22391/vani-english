@@ -79,6 +79,16 @@ window.StartersAudio = (function () {
         playTone(659.25, 0.12, 0.1, 'triangle', 0.15);
         playTone(783.99, 0.14, 0.2, 'triangle', 0.15);
         playTone(1046.5, 0.35, 0.32, 'triangle', 0.16);
+      } else if (kind === 'star') {
+        playTone(659.25, 0.1, 0, 'triangle', 0.14);     // E5
+        playTone(880.0, 0.12, 0.08, 'triangle', 0.14);  // A5
+        playTone(1174.66, 0.22, 0.16, 'triangle', 0.15); // D6
+      } else if (kind === 'levelup') {
+        playTone(523.25, 0.11, 0, 'triangle', 0.15);
+        playTone(659.25, 0.11, 0.09, 'triangle', 0.15);
+        playTone(783.99, 0.11, 0.18, 'triangle', 0.15);
+        playTone(1046.5, 0.14, 0.27, 'triangle', 0.16);
+        playTone(1318.5, 0.36, 0.39, 'triangle', 0.17);
       } else if (kind === 'click') {
         playTone(600, 0.05, 0, 'sine', 0.06);
       }

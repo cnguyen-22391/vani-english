@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#3B82F6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>StarSteps — Cambridge Starters &amp; Movers Adventure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -62,18 +65,20 @@
         </div>
 
         <div class="topbar-stats">
-          <span class="stat-pill day" title="Current day in your 3-month Starters plan">
+          <span class="stat-pill day" title="Current day in your study plan">
             📅 <span id="stat-day">Day 1 / 90</span>
           </span>
           <span class="stat-pill streak" title="Daily learning streak">
             🔥 <span id="stat-streak">0d</span>
           </span>
-          <span class="stat-pill stars" title="Total stars earned">
+          <span class="stat-pill stars" id="stat-stars-pill" title="Total stars earned">
             ⭐ <span id="stat-stars">0</span>
           </span>
-          <button class="icon-btn" id="btn-sync-open" title="Sync & Backup Data Across Browsers">💾</button>
-          <button class="icon-btn" id="btn-sound-toggle" title="Toggle Sound Effects">🔊</button>
-          <button class="icon-btn" id="btn-profile-open" title="Edit Learner Profile">👤</button>
+          <div class="topbar-icon-actions">
+            <button class="icon-btn hide-on-phone" id="btn-sync-open" title="Sync & Backup Data Across Browsers">💾</button>
+            <button class="icon-btn" id="btn-sound-toggle" title="Toggle Sound Effects">🔊</button>
+            <button class="icon-btn" id="btn-profile-open" title="Edit Learner Profile">👤</button>
+          </div>
         </div>
       </header>
 
@@ -133,6 +138,42 @@
       </form>
     </div>
   </div>
+
+  <!-- Star Reward Celebration Modal -->
+  <div class="modal-backdrop hidden" id="star-reward-modal" role="dialog" aria-modal="true" aria-labelledby="reward-title">
+    <div class="modal-card reward-modal-card">
+      <div class="reward-confetti" id="reward-confetti" aria-hidden="true"></div>
+      <div class="reward-stars-row" id="reward-stars-row"></div>
+      <div class="reward-levelup hidden" id="reward-levelup"></div>
+      <h2 class="reward-title" id="reward-title">Amazing Job!</h2>
+      <p class="reward-subtitle" id="reward-subtitle">You completed the lesson!</p>
+
+      <div class="reward-earned-badge" id="reward-earned-badge">+10 ⭐</div>
+
+      <div class="reward-counter-box">
+        <div class="reward-counter-label">Total Stars</div>
+        <div class="reward-counter-nums">
+          <span class="reward-prev" id="reward-prev-stars">0 ⭐</span>
+          <span class="reward-arrow">➜</span>
+          <span class="reward-new" id="reward-new-stars">10 ⭐</span>
+        </div>
+        <div class="reward-rank-meta">
+          <span id="reward-rank-name">⭐ Explorer</span>
+          <span id="reward-rank-next">10 / 70 ⭐</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill amber" id="reward-rank-bar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-warning reward-collect-btn" id="reward-collect-btn">
+        🌟 Collect Stars!
+      </button>
+    </div>
+  </div>
+
+  <!-- Floating +Star Pop Layer -->
+  <div class="star-float-layer" id="star-float-layer" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div class="toast hidden" id="app-toast"></div>

@@ -18,10 +18,14 @@ window.StartersViews.dashboard = function (container) {
   const vocabPct = Math.round((learnedCount / totalWords) * 100);
 
   const todayWords = S.getTodayWordCount();
+  const todayStars = S.getTodayStars();
   const dailyGoal = state.profile.dailyWordGoal || 10;
   const streak = S.getStreak();
   const dayNum = S.getDayOfJourney();
   const level = S.getLevelInfo();
+  const rankSpan = Math.max(1, level.next - (level.min || 0));
+  const rankPct = Math.min(100, Math.round(((lv.totalStars - (level.min || 0)) / rankSpan) * 100));
+  const starsToNext = Math.max(0, level.next - lv.totalStars);
 
   // Roadmap completion stats
   let totalTasks = 0;
@@ -73,6 +77,13 @@ window.StartersViews.dashboard = function (container) {
     </section>
 
     <section class="kpi-grid">
+      <div class="kpi-card kpi-card-stars">
+        <div class="kpi-icon" style="background:#FFFBEB;">⭐</div>
+        <div>
+          <div class="kpi-value">${lv.totalStars} ⭐</div>
+          <div class="kpi-label">${todayStars > 0 ? `+${todayStars} ⭐ earned today!` : 'Total Stars Earned'}</div>
+        </div>
+      </div>
       <div class="kpi-card">
         <div class="kpi-icon" style="background:#FFF7ED;">🔥</div>
         <div>
@@ -94,11 +105,29 @@ window.StartersViews.dashboard = function (container) {
           <div class="kpi-label">Today's New Words</div>
         </div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-icon" style="background:#F5F3FF;">🗓️</div>
+    </section>
+
+    <section class="star-rank-banner">
+      <div class="star-rank-left">
+        <div class="star-rank-badge">${level.badge}</div>
         <div>
-          <div class="kpi-value">${roadmapPct}%</div>
-          <div class="kpi-label">${meta.durationMonths}-Month Plan (${doneTasks}/${totalTasks})</div>
+          <div class="star-rank-title">Star Bank: <strong>${level.title}</strong></div>
+          <div class="star-rank-sub">
+            ${
+              starsToNext > 0
+                ? `Collect <strong>${starsToNext} more ⭐</strong> to reach the next Star Rank!`
+                : `You reached the highest Star Rank! Keep shining! 👑`
+            }
+          </div>
+        </div>
+      </div>
+      <div class="star-rank-progress">
+        <div class="star-rank-nums">
+          <span>${lv.totalStars} ⭐</span>
+          <span>Goal: ${level.next} ⭐</span>
+        </div>
+        <div class="progress-track" style="background:#FDE68A;">
+          <div class="progress-fill amber" style="width:${rankPct}%"></div>
         </div>
       </div>
     </section>

@@ -22,6 +22,10 @@ window.StartersApp = (function () {
     const meta = S.getCourseMeta();
 
     document.body.classList.toggle('theme-movers', level === 'movers');
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute('content', level === 'movers' ? '#0D9488' : '#3B82F6');
+    }
 
     const brandLogo = document.getElementById('brand-logo');
     const brandSub = document.getElementById('brand-subtitle');
@@ -83,6 +87,145 @@ window.StartersApp = (function () {
       soundBtn.textContent = state.settings.soundEnabled ? '🔊' : '🔇';
       soundBtn.title = state.settings.soundEnabled ? 'Sound Effects: ON' : 'Sound Effects: OFF';
     }
+  }
+
+  let rewardOnCollect = null;
+
+  function animateStarBump(amount) {
+    const pill = document.getElementById('stat-stars-pill');
+    if (pill) {
+      pill.classList.remove('star-bump');
+      void pill.offsetWidth;
+      pill.classList.add('star-bump');
+    }
+
+    if (amount && amount > 0) {
+      const layer = document.getElementById('star-float-layer');
+      if (layer) {
+        const pop = document.createElement('div');
+        pop.className = 'star-float-pop';
+        pop.textContent = `+${amount} ⭐`;
+        layer.appendChild(pop);
+        setTimeout(() => pop.remove(), 1250);
+      }
+    }
+  }
+
+  function closeStarReward() {
+    const modal = document.getElementById('star-reward-modal');
+    if (!modal || modal.classList.contains('hidden')) return;
+    modal.classList.add('hidden');
+    animateStarBump(0);
+    const cb = rewardOnCollect;
+    rewardOnCollect = null;
+    if (typeof cb === 'function') cb();
+  }
+
+  function showStarReward(opts) {
+    const options = opts || {};
+    const S = window.StartersStorage;
+    const lv = S.getLevelState();
+    const lastEv = S.getLastStarEvent();
+
+    const starsEarned = typeof options.starsEarned === 'number'
+      ? options.starsEarned
+      : (lastEv ? lastEv.added : 0);
+    if (!starsEarned || starsEarned <= 0) {
+      if (typeof options.onCollect === 'function') options.onCollect();
+      return;
+    }
+
+    const newTotal = typeof options.newTotal === 'number'
+      ? options.newTotal
+      : lv.totalStars;
+    const prevTotal = typeof options.prevTotal === 'number'
+      ? options.prevTotal
+      : Math.max(0, newTotal - starsEarned);
+    const rank = options.rank || S.getLevelInfo(newTotal);
+    const prevRank = S.getLevelInfo(prevTotal);
+    const leveledUp = typeof options.leveledUp === 'boolean'
+      ? options.leveledUp
+      : (prevRank.title !== rank.title);
+
+    const rating = Math.max(1, Math.min(3, Number(options.rating) || 3));
+    const modal = document.getElementById('star-reward-modal');
+    if (!modal) return;
+
+    const starsRow = document.getElementById('reward-stars-row');
+    const levelupEl = document.getElementById('reward-levelup');
+    const titleEl = document.getElementById('reward-title');
+    const subEl = document.getElementById('reward-subtitle');
+    const badgeEl = document.getElementById('reward-earned-badge');
+    const prevEl = document.getElementById('reward-prev-stars');
+    const newEl = document.getElementById('reward-new-stars');
+    const rankNameEl = document.getElementById('reward-rank-name');
+    const rankNextEl = document.getElementById('reward-rank-next');
+    const rankBarEl = document.getElementById('reward-rank-bar');
+    const confettiEl = document.getElementById('reward-confetti');
+
+    // Render 3 star slots (filled vs outline) with staggered pop animation
+    starsRow.innerHTML = [1, 2, 3]
+      .map((n) => {
+        const earned = n <= rating;
+        return `<span class="reward-big-star ${earned ? 'earned' : 'dim'}" style="animation-delay:${(n - 1) * 0.14}s;">${earned ? '⭐' : '☆'}</span>`;
+      })
+      .join('');
+
+    if (leveledUp) {
+      levelupEl.textContent = `🎉 NEW RANK: ${rank.badge} ${rank.title}!`;
+      levelupEl.classList.remove('hidden');
+    } else {
+      levelupEl.classList.add('hidden');
+    }
+
+    titleEl.textContent = options.title || 'Amazing Job!';
+    subEl.textContent = options.subtitle || 'You completed the lesson!';
+    badgeEl.textContent = `+${starsEarned} ⭐ Stars Earned!`;
+    prevEl.textContent = `${prevTotal} ⭐`;
+    newEl.textContent = `${prevTotal} ⭐`;
+
+    const span = Math.max(1, rank.next - (rank.min || 0));
+    const pct = Math.min(100, Math.round(((newTotal - (rank.min || 0)) / span) * 100));
+    rankNameEl.textContent = `${rank.badge} ${rank.title}`;
+    rankNextEl.textContent = `${newTotal} / ${rank.next} ⭐`;
+    rankBarEl.style.width = '0%';
+
+    // Sparkle confetti
+    const symbols = ['⭐', '🌟', '✨', '🎉', '💛'];
+    confettiEl.innerHTML = Array.from({ length: 16 })
+      .map((_, i) => {
+        const left = Math.round(5 + (i * 6.1) % 90);
+        const delay = ((i % 6) * 0.12).toFixed(2);
+        const dur = (1.4 + (i % 4) * 0.3).toFixed(2);
+        return `<span class="confetti-bit" style="left:${left}%;animation-delay:${delay}s;animation-duration:${dur}s;">${symbols[i % symbols.length]}</span>`;
+      })
+      .join('');
+
+    rewardOnCollect = options.onCollect || null;
+    modal.classList.remove('hidden');
+
+    window.StartersAudio.playSound(leveledUp ? 'levelup' : 'celebrate');
+    updateTopbar();
+    animateStarBump(starsEarned);
+
+    // Animate star count rolling up from prevTotal -> newTotal
+    const steps = Math.min(20, Math.max(8, starsEarned));
+    let stepIdx = 0;
+    const stepTimer = setInterval(() => {
+      stepIdx += 1;
+      const cur = Math.round(prevTotal + ((newTotal - prevTotal) * stepIdx) / steps);
+      newEl.textContent = `${cur} ⭐`;
+      if (stepIdx >= steps) {
+        newEl.textContent = `${newTotal} ⭐`;
+        clearInterval(stepTimer);
+      }
+    }, 35);
+
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        rankBarEl.style.width = `${pct}%`;
+      }, 120);
+    });
   }
 
   let toastTimer = null;
@@ -160,6 +303,21 @@ window.StartersApp = (function () {
       document.getElementById('profile-modal').classList.add('hidden');
     });
 
+    // Star Reward modal
+    const rewardCollectBtn = document.getElementById('reward-collect-btn');
+    if (rewardCollectBtn) {
+      rewardCollectBtn.addEventListener('click', () => {
+        window.StartersAudio.playSound('star');
+        closeStarReward();
+      });
+    }
+    const rewardModal = document.getElementById('star-reward-modal');
+    if (rewardModal) {
+      rewardModal.addEventListener('click', (e) => {
+        if (e.target === rewardModal) closeStarReward();
+      });
+    }
+
     document.querySelectorAll('.avatar-opt').forEach((btn) => {
       btn.addEventListener('click', () => {
         pickedAvatar = btn.dataset.avatar;
@@ -190,6 +348,8 @@ window.StartersApp = (function () {
     navigate,
     switchLevel,
     updateTopbar,
-    showToast
+    showToast,
+    showStarReward,
+    animateStarBump
   };
 })();
