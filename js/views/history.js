@@ -130,7 +130,7 @@ window.StartersViews.history = function (container) {
           : `<div class="history-list">
               ${lv.history
                 .map((h) => {
-                  const iconMap = { vocabulary: '📚', listening: '🎧', reading: '📖', speaking: '🗣️', roadmap: '🗺️' };
+                  const iconMap = { vocabulary: '📚', listening: '🎧', reading: '📖', speaking: '🗣️', roadmap: '🗺️', mocktest: '📝' };
                   const timeStr = new Date(h.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
                   return `
                     <div class="history-item">

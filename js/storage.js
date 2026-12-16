@@ -52,6 +52,7 @@ window.StartersStorage = (function () {
         reading: { completedIds: [], bestScore: 0, attempts: 0 },
         speaking: { completedIds: [], attempts: 0 }
       },
+      mockTests: {},           // { testId: { bestShields, bestPct, attempts, completedAt } }
       dailyActivity: {},       // { 'YYYY-MM-DD': { words: 0, exercises: 0, stars: 0 } }
       history: [],             // [{ id, date, timestamp, type, title, detail, stars }]
       totalStars: 0
@@ -100,6 +101,7 @@ window.StartersStorage = (function () {
         reading: { ...def.skills.reading, ...((raw.skills && raw.skills.reading) || {}) },
         speaking: { ...def.skills.speaking, ...((raw.skills && raw.skills.speaking) || {}) }
       },
+      mockTests: (raw.mockTests && typeof raw.mockTests === 'object') ? raw.mockTests : {},
       dailyActivity: raw.dailyActivity || {},
       history: Array.isArray(raw.history) ? raw.history : [],
       totalStars: typeof raw.totalStars === 'number' ? raw.totalStars : 0
@@ -435,6 +437,31 @@ window.StartersStorage = (function () {
     return starsEarned;
   }
 
+  function recordMockTestResult(testId, testTitle, shields, pct) {
+    const lv = getLevelState();
+    if (!lv.mockTests) lv.mockTests = {};
+    const prev = lv.mockTests[testId];
+    const today = getTodayKey();
+    lv.mockTests[testId] = {
+      bestShields: prev ? Math.max(prev.bestShields, shields) : shields,
+      bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+      attempts: prev ? prev.attempts + 1 : 1,
+      completedAt: today
+    };
+    const starsEarned = pct >= 90 ? 40 : pct >= 75 ? 30 : 25;
+    const act = ensureTodayActivity();
+    act.exercises += 1;
+    addStars(starsEarned);
+    addHistory(
+      'mocktest',
+      `Full Mock Test: ${testTitle}`,
+      `Earned ${shields}/15 Shields (${pct}%)`,
+      starsEarned
+    );
+    save();
+    return starsEarned;
+  }
+
   function toggleRoadmapTask(taskId, taskText) {
     const lv = getLevelState();
     const today = getTodayKey();
@@ -589,6 +616,7 @@ window.StartersStorage = (function () {
     recordWordLearned,
     recordTopicCompleted,
     recordSkillResult,
+    recordMockTestResult,
     recordLessonReward,
     toggleRoadmapTask,
     updateProfile,

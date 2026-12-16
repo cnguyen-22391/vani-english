@@ -11,6 +11,7 @@ window.StartersApp = (function () {
       roadmap: `${meta.durationMonths}-Month ${meta.shortName} Plan`,
       vocabulary: `${meta.shortName} Vocabulary (10 Words/Day)`,
       skills: `${meta.shortName} Skills Practice`,
+      mocktests: `${meta.shortName} Full Mock Tests (10)`,
       history: `${meta.shortName} History & Local Data`
     };
     return map[viewName] || 'StarSteps';

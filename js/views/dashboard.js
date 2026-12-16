@@ -72,7 +72,8 @@ window.StartersViews.dashboard = function (container) {
       </div>
       <div class="hero-actions">
         <button class="btn hero-btn" id="dash-start-vocab">📚 Today's 10 Words (${nextTopic.title})</button>
-        <button class="btn btn-warning" id="dash-open-roadmap">🗺️ ${meta.durationMonths}-Month Plan</button>
+        <button class="btn btn-warning" id="dash-open-mock">📝 10 Full Mock Tests</button>
+        <button class="btn btn-success" id="dash-open-roadmap">🗺️ ${meta.durationMonths}-Month Plan</button>
       </div>
     </section>
 
@@ -218,7 +219,7 @@ window.StartersViews.dashboard = function (container) {
           : `<div class="history-list">
               ${recentHistory
                 .map((h) => {
-                  const iconMap = { vocabulary: '📚', listening: '🎧', reading: '📖', speaking: '🗣️', roadmap: '🗺️' };
+                  const iconMap = { vocabulary: '📚', listening: '🎧', reading: '📖', speaking: '🗣️', roadmap: '🗺️', mocktest: '📝' };
                   return `
                     <div class="history-item">
                       <div class="history-left">
@@ -240,6 +241,9 @@ window.StartersViews.dashboard = function (container) {
 
   container.querySelector('#dash-start-vocab').addEventListener('click', () => {
     window.StartersApp.navigate('vocabulary', { topicId: nextTopic.id });
+  });
+  container.querySelector('#dash-open-mock').addEventListener('click', () => {
+    window.StartersApp.navigate('mocktests', { resetHub: true });
   });
   container.querySelector('#dash-open-roadmap').addEventListener('click', () => {
     window.StartersApp.navigate('roadmap');
