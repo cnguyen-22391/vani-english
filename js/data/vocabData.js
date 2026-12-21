@@ -15,10 +15,10 @@ window.StartersData.VOCAB_TOPICS = [
     words: [
       { id: 'cat', word: 'cat', phonetic: '/kæt/', icon: '🐱', sentence: 'The cat is sleeping on the sofa.' },
       { id: 'dog', word: 'dog', phonetic: '/dɒɡ/', icon: '🐶', sentence: 'My dog loves playing with a ball.' },
-      { id: 'bird', word: 'bird', phonetic: '/bɜːd/', icon: '🐦', sentence: 'A blue bird is singing in the tree.' },
-      { id: 'fish', word: 'fish', phonetic: '/fɪʃ/', icon: '🐟', sentence: 'The orange fish is swimming in the water.' },
+      { id: 'bird', word: 'bird', phonetic: '/bɜːd/', icon: '🐦', sentence: 'A little bird is singing in the tree.' },
+      { id: 'fish', word: 'fish', phonetic: '/fɪʃ/', icon: '🐟', sentence: 'The fish is swimming in the water.' },
       { id: 'frog', word: 'frog', phonetic: '/frɒɡ/', icon: '🐸', sentence: 'A green frog can jump very high.' },
-      { id: 'duck', word: 'duck', phonetic: '/dʌk/', icon: '🦆', sentence: 'Look at the yellow duck on the lake.' },
+      { id: 'duck', word: 'duck', phonetic: '/dʌk/', icon: '🦆', sentence: 'Look at the duck swimming on the lake.' },
       { id: 'horse', word: 'horse', phonetic: '/hɔːs/', icon: '🐴', sentence: 'The brown horse is running fast.' },
       { id: 'elephant', word: 'elephant', phonetic: '/ˈelɪfənt/', icon: '🐘', sentence: 'An elephant is big and grey.' },
       { id: 'monkey', word: 'monkey', phonetic: '/ˈmʌŋki/', icon: '🐵', sentence: 'The funny monkey is eating a banana.' },
@@ -64,7 +64,7 @@ window.StartersData.VOCAB_TOPICS = [
       { id: 'grandpa', word: 'grandpa', phonetic: '/ˈɡrænpɑː/', icon: '👴', sentence: 'Grandpa tells funny stories.' },
       { id: 'friend', word: 'friend', phonetic: '/frend/', icon: '🤝', sentence: 'Sam is my best friend.' },
       { id: 'cousin', word: 'cousin', phonetic: '/ˈkʌzn/', icon: '🧒', sentence: 'My cousin lives near the beach.' },
-      { id: 'family', word: 'family', phonetic: '/ˈfæməli/', icon: '🏠', sentence: 'I love spending time with my family.' }
+      { id: 'family', word: 'family', phonetic: '/ˈfæməli/', icon: '👨‍👩‍👧‍👦', sentence: 'I love spending time with my family.' }
     ]
   },
   {
@@ -97,7 +97,7 @@ window.StartersData.VOCAB_TOPICS = [
     color: '#F97316',
     description: 'Name parts of the body to describe people, monsters, and animals.',
     words: [
-      { id: 'head', word: 'head', phonetic: '/hed/', icon: '🗣️', sentence: 'Put your hat on your head.' },
+      { id: 'head', word: 'head', phonetic: '/hed/', icon: '🧑', sentence: 'Put your hat on your head.' },
       { id: 'eye', word: 'eye', phonetic: '/aɪ/', icon: '👁️', sentence: 'The monster has got three eyes!' },
       { id: 'ear', word: 'ear', phonetic: '/ɪə/', icon: '👂', sentence: 'A rabbit has got two long ears.' },
       { id: 'nose', word: 'nose', phonetic: '/nəʊz/', icon: '👃', sentence: 'Touch your nose and smile.' },
@@ -118,10 +118,10 @@ window.StartersData.VOCAB_TOPICS = [
     color: '#06B6D4',
     description: 'Learn what people wear in different seasons and stories.',
     words: [
-      { id: 'shirt', word: 'shirt', phonetic: '/ʃɜːt/', icon: '👕', sentence: 'He is wearing a clean white shirt.' },
-      { id: 'dress', word: 'dress', phonetic: '/dres/', icon: '👗', sentence: 'Anna has got a pretty blue dress.' },
-      { id: 'skirt', word: 'skirt', phonetic: '/skɜːt/', icon: '🩱', sentence: 'Her yellow skirt is very nice.' },
-      { id: 'trousers', word: 'trousers', phonetic: '/ˈtraʊzəz/', icon: '👖', sentence: 'My school trousers are grey.' },
+      { id: 'shirt', word: 'shirt', phonetic: '/ʃɜːt/', icon: '👕', sentence: 'He is wearing a clean shirt.' },
+      { id: 'dress', word: 'dress', phonetic: '/dres/', icon: '👗', sentence: 'Anna has got a pretty dress.' },
+      { id: 'skirt', word: 'skirt', phonetic: '/skɜːt/', icon: '💃', sentence: 'Her pretty skirt spins when she dances.' },
+      { id: 'trousers', word: 'trousers', phonetic: '/ˈtraʊzəz/', icon: '👖', sentence: 'I wear warm trousers to school.' },
       { id: 'shoes', word: 'shoes', phonetic: '/ʃuːz/', icon: '👟', sentence: 'Put on your shoes to go outside.' },
       { id: 'socks', word: 'socks', phonetic: '/sɒks/', icon: '🧦', sentence: 'I am wearing funny striped socks.' },
       { id: 'hat', word: 'hat', phonetic: '/hæt/', icon: '👒', sentence: 'Wear a hat when it is sunny.' },
@@ -145,7 +145,7 @@ window.StartersData.VOCAB_TOPICS = [
       { id: 'bathroom', word: 'bathroom', phonetic: '/ˈbɑːθruːm/', icon: '🛁', sentence: 'I brush my teeth in the bathroom.' },
       { id: 'bed', word: 'bed', phonetic: '/bed/', icon: '🛌', sentence: 'Time to go to bed! Good night.' },
       { id: 'chair', word: 'chair', phonetic: '/tʃeə/', icon: '🪑', sentence: 'Please sit down on the chair.' },
-      { id: 'table', word: 'table', phonetic: '/ˈteɪbl/', icon: '🪵', sentence: 'The books are on the table.' },
+      { id: 'table', word: 'table', phonetic: '/ˈteɪbl/', icon: '🍽️', sentence: 'The plates are on the table.' },
       { id: 'sofa', word: 'sofa', phonetic: '/ˈsəʊfə/', icon: '🛋️', sentence: 'We watch TV together on the sofa.' },
       { id: 'clock', word: 'clock', phonetic: '/klɒk/', icon: '🕰️', sentence: 'There is a big clock on the wall.' },
       { id: 'mirror', word: 'mirror', phonetic: '/ˈmɪrə/', icon: '🪞', sentence: 'I can see my smile in the mirror.' }
@@ -161,11 +161,11 @@ window.StartersData.VOCAB_TOPICS = [
     description: 'Essential classroom objects and school words for Starters.',
     words: [
       { id: 'book', word: 'book', phonetic: '/bʊk/', icon: '📖', sentence: 'Open your English book, please.' },
-      { id: 'pen', word: 'pen', phonetic: '/pen/', icon: '🖊️', sentence: 'I write my name with a blue pen.' },
+      { id: 'pen', word: 'pen', phonetic: '/pen/', icon: '🖊️', sentence: 'I write my name with a pen.' },
       { id: 'pencil', word: 'pencil', phonetic: '/ˈpensl/', icon: '✏️', sentence: 'Draw a star with your pencil.' },
       { id: 'ruler', word: 'ruler', phonetic: '/ˈruːlə/', icon: '📏', sentence: 'Use a ruler to draw a straight line.' },
       { id: 'rubber', word: 'rubber', phonetic: '/ˈrʌbə/', icon: '🧽', sentence: 'Can I borrow your rubber, please?' },
-      { id: 'desk', word: 'desk', phonetic: '/desk/', icon: '🖥️', sentence: 'My pencil case is on my desk.' },
+      { id: 'desk', word: 'desk', phonetic: '/desk/', icon: '🖥️', sentence: 'My computer is on my desk.' },
       { id: 'teacher', word: 'teacher', phonetic: '/ˈtiːtʃə/', icon: '👩‍🏫', sentence: 'Our teacher is very kind and helpful.' },
       { id: 'classroom', word: 'classroom', phonetic: '/ˈklɑːsruːm/', icon: '🏫', sentence: 'There are twenty children in my classroom.' },
       { id: 'board', word: 'board', phonetic: '/bɔːd/', icon: '📋', sentence: 'Look at the new words on the board.' },
@@ -182,7 +182,7 @@ window.StartersData.VOCAB_TOPICS = [
     description: 'Fun toys and musical instruments kids love to talk about.',
     words: [
       { id: 'ball', word: 'ball', phonetic: '/bɔːl/', icon: '⚽', sentence: 'Kick the ball to your friend!' },
-      { id: 'doll', word: 'doll', phonetic: '/dɒl/', icon: '🪆', sentence: 'The doll has got a red dress.' },
+      { id: 'doll', word: 'doll', phonetic: '/dɒl/', icon: '🪆', sentence: 'The cute doll has got a pretty dress.' },
       { id: 'kite', word: 'kite', phonetic: '/kaɪt/', icon: '🪁', sentence: 'Let us fly a kite in the park.' },
       { id: 'robot', word: 'robot', phonetic: '/ˈrəʊbɒt/', icon: '🤖', sentence: 'My toy robot can walk and talk.' },
       { id: 'train', word: 'train', phonetic: '/treɪn/', icon: '🚂', sentence: 'The toy train goes round the track.' },
@@ -223,12 +223,12 @@ window.StartersData.VOCAB_TOPICS = [
     color: '#6366F1',
     description: 'Vehicles that travel on roads, in the sky, and on the water.',
     words: [
-      { id: 'car', word: 'car', phonetic: '/kɑː/', icon: '🚗', sentence: 'Our family car is silver.' },
-      { id: 'bus', word: 'bus', phonetic: '/bʌs/', icon: '🚌', sentence: 'I go to school on the yellow bus.' },
+      { id: 'car', word: 'car', phonetic: '/kɑː/', icon: '🚗', sentence: 'Our family car is very fast.' },
+      { id: 'bus', word: 'bus', phonetic: '/bʌs/', icon: '🚌', sentence: 'I go to school on the bus.' },
       { id: 'plane', word: 'plane', phonetic: '/pleɪn/', icon: '✈️', sentence: 'The plane is flying above the clouds.' },
       { id: 'boat', word: 'boat', phonetic: '/bəʊt/', icon: '⛵', sentence: 'There is a small boat on the sea.' },
       { id: 'ship', word: 'ship', phonetic: '/ʃɪp/', icon: '🚢', sentence: 'A huge ship sails across the ocean.' },
-      { id: 'truck', word: 'truck', phonetic: '/trʌk/', icon: '🚚', sentence: 'The red truck carries big boxes.' },
+      { id: 'truck', word: 'truck', phonetic: '/trʌk/', icon: '🚚', sentence: 'The big truck carries heavy boxes.' },
       { id: 'motorbike', word: 'motorbike', phonetic: '/ˈməʊtəbaɪk/', icon: '🏍️', sentence: 'My uncle rides a fast motorbike.' },
       { id: 'helicopter', word: 'helicopter', phonetic: '/ˈhelɪkɒptə/', icon: '🚁', sentence: 'Look up! A helicopter is in the sky.' },
       { id: 'taxi', word: 'taxi', phonetic: '/ˈtæksi/', icon: '🚕', sentence: 'We take a taxi to the airport.' },
@@ -251,7 +251,7 @@ window.StartersData.VOCAB_TOPICS = [
       { id: 'flower', word: 'flower', phonetic: '/ˈflaʊə/', icon: '🌸', sentence: 'This pink flower smells lovely.' },
       { id: 'sea', word: 'sea', phonetic: '/siː/', icon: '🌊', sentence: 'Fish and dolphins live in the sea.' },
       { id: 'beach', word: 'beach', phonetic: '/biːtʃ/', icon: '🏖️', sentence: 'Let us go to the beach in summer.' },
-      { id: 'sand', word: 'sand', phonetic: '/sænd/', icon: '⏳', sentence: 'The children build castles in the sand.' },
+      { id: 'sand', word: 'sand', phonetic: '/sænd/', icon: '🏜️', sentence: 'The children build castles in the sand.' },
       { id: 'cloud', word: 'cloud', phonetic: '/klaʊd/', icon: '☁️', sentence: 'That cloud looks like a fluffy sheep.' },
       { id: 'rainbow', word: 'rainbow', phonetic: '/ˈreɪnbəʊ/', icon: '🌈', sentence: 'A rainbow has seven pretty colors.' }
     ]
@@ -270,7 +270,7 @@ window.StartersData.VOCAB_TOPICS = [
       { id: 'shop', word: 'shop', phonetic: '/ʃɒp/', icon: '🏪', sentence: 'Mum buys fruit at the shop.' },
       { id: 'street', word: 'street', phonetic: '/striːt/', icon: '🛣️', sentence: 'Look left and right before crossing the street.' },
       { id: 'playground', word: 'playground', phonetic: '/ˈpleɪɡraʊnd/', icon: '🛝', sentence: 'My friends play on the swings in the playground.' },
-      { id: 'garden', word: 'garden', phonetic: '/ˈɡɑːdn/', icon: '🌻', sentence: 'There are red roses in our garden.' },
+      { id: 'garden', word: 'garden', phonetic: '/ˈɡɑːdn/', icon: '🌻', sentence: 'There are bright sunflowers in our garden.' },
       { id: 'flat', word: 'flat', phonetic: '/flæt/', icon: '🏢', sentence: 'They live in a nice flat in the city.' },
       { id: 'farm', word: 'farm', phonetic: '/fɑːm/', icon: '🚜', sentence: 'Cows and sheep live on the farm.' },
       { id: 'library', word: 'library', phonetic: '/ˈlaɪbrəri/', icon: '📚', sentence: 'We read quiet stories in the library.' },

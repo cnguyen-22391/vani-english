@@ -24,7 +24,7 @@ window.MoversData.VOCAB_TOPICS = [
       { id: 'm_parrot', word: 'parrot', phonetic: '/ˈpærət/', icon: '🦜', sentence: 'That colorful parrot can repeat funny words.' },
       { id: 'm_bat', word: 'bat', phonetic: '/bæt/', icon: '🦇', sentence: 'Bats wake up and fly in the dark night.' },
       { id: 'm_rabbit', word: 'rabbit', phonetic: '/ˈræbɪt/', icon: '🐇', sentence: 'The little rabbit hopped across the grass.' },
-      { id: 'm_puppy', word: 'puppy', phonetic: '/ˈpʌpi/', icon: '🐕', sentence: 'We adopted a playful brown puppy last week.' }
+      { id: 'm_puppy', word: 'puppy', phonetic: '/ˈpʌpi/', icon: '🐕', sentence: 'We adopted a playful little puppy last week.' }
     ]
   },
   {
@@ -99,16 +99,16 @@ window.MoversData.VOCAB_TOPICS = [
     color: '#10B981',
     description: 'Expanded home vocabulary: floors, stairs, balconies, and chores.',
     words: [
-      { id: 'm_balcony', word: 'balcony', phonetic: '/ˈbælkəni/', icon: '🪴', sentence: 'We sat on the balcony to watch the sunset.' },
-      { id: 'm_basement', word: 'basement', phonetic: '/ˈbeɪsmənt/', icon: '🪜', sentence: 'Our old bicycles are stored in the basement.' },
+      { id: 'm_balcony', word: 'balcony', phonetic: '/ˈbælkəni/', icon: '🪴', sentence: 'We put green plants on our sunny balcony.' },
+      { id: 'm_basement', word: 'basement', phonetic: '/ˈbeɪsmənt/', icon: '📦', sentence: 'Our old boxes are stored in the basement.' },
       { id: 'm_stairs', word: 'stairs', phonetic: '/steəz/', icon: '🪜', sentence: 'Walk carefully when you go down the stairs.' },
       { id: 'm_upstairs', word: 'upstairs', phonetic: '/ˌʌpˈsteəz/', icon: '⬆️', sentence: 'My bedroom is upstairs next to the bathroom.' },
       { id: 'm_downstairs', word: 'downstairs', phonetic: '/ˌdaʊnˈsteəz/', icon: '⬇️', sentence: 'Come downstairs! Dinner is ready on the table.' },
       { id: 'm_blanket', word: 'blanket', phonetic: '/ˈblæŋkɪt/', icon: '🛏️', sentence: 'I pulled a warm blanket over me at night.' },
-      { id: 'm_towel', word: 'towel', phonetic: '/ˈtaʊəl/', icon: '🧻', sentence: 'Dry your wet hair with a clean towel.' },
+      { id: 'm_towel', word: 'towel', phonetic: '/ˈtaʊəl/', icon: '🧺', sentence: 'Dry your wet hair with a clean towel.' },
       { id: 'm_shower', word: 'shower', phonetic: '/ˈʃaʊə/', icon: '🚿', sentence: 'He had a quick shower after football practice.' },
       { id: 'm_toothbrush', word: 'toothbrush', phonetic: '/ˈtuːθbrʌʃ/', icon: '🪥', sentence: 'Do not forget to pack your toothbrush for the trip.' },
-      { id: 'm_roof', word: 'roof', phonetic: '/ruːf/', icon: '🏠', sentence: 'A little bird landed on the red roof of our house.' }
+      { id: 'm_roof', word: 'roof', phonetic: '/ruːf/', icon: '🏠', sentence: 'A little bird landed on the roof of our house.' }
     ]
   },
   {
@@ -129,7 +129,7 @@ window.MoversData.VOCAB_TOPICS = [
       { id: 'm_coffee', word: 'coffee', phonetic: '/ˈkɒfi/', icon: '☕', sentence: 'Mum drinks a cup of coffee in the morning.' },
       { id: 'm_tea', word: 'tea', phonetic: '/tiː/', icon: '🫖', sentence: 'Grandpa enjoys a hot cup of tea at four o\'clock.' },
       { id: 'm_bowl', word: 'bowl', phonetic: '/bəʊl/', icon: '🥣', sentence: 'Put the fruit into the big ceramic bowl.' },
-      { id: 'm_bottle', word: 'bottle', phonetic: '/ˈbɒtl/', icon: '🍼', sentence: 'Always bring a bottle of water to school.' }
+      { id: 'm_bottle', word: 'bottle', phonetic: '/ˈbɒtl/', icon: '🍼', sentence: 'The baby drinks warm milk from a bottle.' }
     ]
   },
   {
@@ -166,11 +166,11 @@ window.MoversData.VOCAB_TOPICS = [
       { id: 'm_forest', word: 'forest', phonetic: '/ˈfɒrɪst/', icon: '🌲', sentence: 'Many birds and squirrels live in the forest.' },
       { id: 'm_island', word: 'island', phonetic: '/ˈaɪlənd/', icon: '🏝️', sentence: 'We sailed on a boat to a sunny island.' },
       { id: 'm_river', word: 'river', phonetic: '/ˈrɪvə/', icon: '🏞️', sentence: 'A wide river flows through the green valley.' },
-      { id: 'm_lake', word: 'lake', phonetic: '/leɪk/', icon: '🦆', sentence: 'Let us row a little boat across the lake.' },
+      { id: 'm_lake', word: 'lake', phonetic: '/leɪk/', icon: '🦆', sentence: 'A duck is swimming across the quiet lake.' },
       { id: 'm_waterfall', word: 'waterfall', phonetic: '/ˈwɔːtəfɔːl/', icon: '💦', sentence: 'We took photos in front of the huge waterfall.' },
       { id: 'm_jungle', word: 'jungle', phonetic: '/ˈdʒʌŋɡl/', icon: '🌴', sentence: 'Monkeys swing from tree to tree in the jungle.' },
       { id: 'm_field', word: 'field', phonetic: '/fiːld/', icon: '🌾', sentence: 'The sheep are eating grass in the field.' },
-      { id: 'm_leaf', word: 'leaf', phonetic: '/liːf/', icon: '🍃', sentence: 'A yellow leaf fell gently onto the path.' },
+      { id: 'm_leaf', word: 'leaf', phonetic: '/liːf/', icon: '🍂', sentence: 'An autumn leaf fell gently onto the path.' },
       { id: 'm_rock', word: 'rock', phonetic: '/rɒk/', icon: '🪨', sentence: 'A green lizard was sitting on a warm rock.' }
     ]
   },
@@ -184,14 +184,14 @@ window.MoversData.VOCAB_TOPICS = [
     description: 'Dress for every season with coats, scarves, sweaters, and boots.',
     words: [
       { id: 'm_coat', word: 'coat', phonetic: '/kəʊt/', icon: '🧥', sentence: 'Put on your warm coat before going outside.' },
-      { id: 'm_scarf', word: 'scarf', phonetic: '/skɑːf/', icon: '🧣', sentence: 'She wore a long red scarf in the snow.' },
-      { id: 'm_sweater', word: 'sweater', phonetic: '/ˈswetə/', icon: '🧶', sentence: 'My wool sweater keeps me cozy and warm.' },
+      { id: 'm_scarf', word: 'scarf', phonetic: '/skɑːf/', icon: '🧣', sentence: 'She wore a warm scarf in the snow.' },
+      { id: 'm_sweater', word: 'sweater', phonetic: '/ˈswetə/', icon: '👚', sentence: 'My cozy sweater keeps me warm in winter.' },
       { id: 'm_swimsuit', word: 'swimsuit', phonetic: '/ˈswɪmsuːt/', icon: '🩱', sentence: 'Pack your swimsuit for the beach holiday!' },
       { id: 'm_helmet', word: 'helmet', phonetic: '/ˈhelmɪt/', icon: '⛑️', sentence: 'Always wear a helmet when riding your bike.' },
       { id: 'm_boots', word: 'boots', phonetic: '/buːts/', icon: '🥾', sentence: 'Wear strong boots when walking in the forest.' },
       { id: 'm_pajamas', word: 'pyjamas', phonetic: '/pəˈdʒɑːməz/', icon: '🛌', sentence: 'I put on my star pyjamas before bedtime.' },
       { id: 'm_coat_pocket', word: 'pocket', phonetic: '/ˈpɒkɪt/', icon: '👖', sentence: 'He kept a shiny coin in his jacket pocket.' },
-      { id: 'm_button', word: 'button', phonetic: '/ˈbʌtn/', icon: '🔘', sentence: 'One button fell off my blue shirt.' },
+      { id: 'm_button', word: 'button', phonetic: '/ˈbʌtn/', icon: '🔘', sentence: 'Press the round button to turn on the light.' },
       { id: 'm_umbrella', word: 'umbrella', phonetic: '/ʌmˈbrelə/', icon: '☂️', sentence: 'Open your umbrella because it is raining.' }
     ]
   },
@@ -226,7 +226,7 @@ window.MoversData.VOCAB_TOPICS = [
     description: 'Active weekend hobbies and sports from the Movers syllabus.',
     words: [
       { id: 'm_skate', word: 'ice skating', phonetic: '/ˈaɪs ˌskeɪtɪŋ/', icon: '⛸️', sentence: 'We went ice skating on Saturday afternoon.' },
-      { id: 'm_roller', word: 'roller skates', phonetic: '/ˈrəʊlə skeɪts/', icon: '🛼', sentence: 'Lily got new pink roller skates for her birthday.' },
+      { id: 'm_roller', word: 'roller skates', phonetic: '/ˈrəʊlə skeɪts/', icon: '🛼', sentence: 'Lily got new roller skates for her birthday.' },
       { id: 'm_sail', word: 'sailing', phonetic: '/ˈseɪlɪŋ/', icon: '⛵', sentence: 'Sailing on a sunny lake is so relaxing.' },
       { id: 'm_climb', word: 'climbing', phonetic: '/ˈklaɪmɪŋ/', icon: '🧗', sentence: 'He enjoys climbing at the adventure park.' },
       { id: 'm_skip', word: 'skipping', phonetic: '/ˈskɪpɪŋ/', icon: '🪢', sentence: 'The girls are skipping in the school playground.' },
@@ -250,7 +250,7 @@ window.MoversData.VOCAB_TOPICS = [
       { id: 'm_map', word: 'map', phonetic: '/mæp/', icon: '🗺️', sentence: 'Look at the map to find the zoo entrance.' },
       { id: 'm_trip', word: 'trip', phonetic: '/trɪp/', icon: '🎒', sentence: 'Our class went on a fun trip to the farm.' },
       { id: 'm_travel', word: 'travel', phonetic: '/ˈtrævl/', icon: '✈️', sentence: 'I want to travel around the world one day.' },
-      { id: 'm_driver_seat', word: 'tractor', phonetic: '/ˈtræktə/', icon: '🚜', sentence: 'The farmer drove a big green tractor.' },
+      { id: 'm_driver_seat', word: 'tractor', phonetic: '/ˈtræktə/', icon: '🚜', sentence: 'The farmer drove a big farm tractor.' },
       { id: 'm_picnic', word: 'picnic', phonetic: '/ˈpɪknɪk/', icon: '🧺', sentence: 'We had a lovely picnic under the big tree.' },
       { id: 'm_present', word: 'present', phonetic: '/ˈpreznt/', icon: '🎁', sentence: 'Thank you for this wonderful birthday present!' },
       { id: 'm_party', word: 'party', phonetic: '/ˈpɑːti/', icon: '🎉', sentence: 'All my friends came to my birthday party.' },
@@ -358,7 +358,7 @@ window.MoversData.VOCAB_TOPICS = [
       { id: 'm_bought', word: 'bought', phonetic: '/bɔːt/', icon: '🛍️', sentence: 'Mum bought a new comic book for me.' },
       { id: 'm_caught', word: 'caught', phonetic: '/kɔːt/', icon: '⚾', sentence: 'He jumped high and caught the ball!' },
       { id: 'm_found', word: 'found', phonetic: '/faʊnd/', icon: '🔍', sentence: 'I found my lost pencil under the desk.' },
-      { id: 'm_gave', word: 'gave', phonetic: '/ɡeɪv/', icon: '🎁', sentence: 'Grandpa gave me a shiny red bike.' },
+      { id: 'm_gave', word: 'gave', phonetic: '/ɡeɪv/', icon: '🎁', sentence: 'Grandpa gave me a wonderful birthday gift.' },
       { id: 'm_made', word: 'made', phonetic: '/meɪd/', icon: '🎂', sentence: 'We made a chocolate cake for Dad\'s birthday.' },
       { id: 'm_took', word: 'took', phonetic: '/tʊk/', icon: '📸', sentence: 'She took lots of photos at the waterfall.' }
     ]
